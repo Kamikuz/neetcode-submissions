@@ -1,7 +1,10 @@
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        quotient = {}
+        if len(nums) == 2:
+            return [0, 1]
+        
         for i in range(len(nums)):
-            if (target - nums[i]) in quotient:
-                return [quotient[target - nums[i]], i]
-            quotient[nums[i]] = i
+            for j in range(len(nums)):
+                if i != j:
+                    if nums[i] + nums[j] == target:
+                        return [i, j]

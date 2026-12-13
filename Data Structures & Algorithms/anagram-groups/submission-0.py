@@ -1,11 +1,11 @@
 class Solution:
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        anagrams = defaultdict(list)
+        table = defaultdict(list)
 
-        for s in strs:
-            key = [0] * 26
-            for i in range(len(s)):
-                key[ord(s[i]) - ord('a')] += 1
-            anagrams[tuple(key)].append(s)
+        for i, word in enumerate(strs):
+            _key = [0] * 26
+            for c in word:
+                _key[ord(c) - ord('a')] += 1
+            table[tuple(_key)].append(word)
         
-        return list(anagrams.values())
+        return list(table.values())

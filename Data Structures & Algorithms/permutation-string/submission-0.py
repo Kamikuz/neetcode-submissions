@@ -1,47 +1,36 @@
 class Solution:
     def checkInclusion(self, s1: str, s2: str) -> bool:
-        # base condition
-        if len(s2) < len(s1):
+        if len(s1) > len(s2):
             return False
-
-        # update both count into the hash table
-        c1, c2 = defaultdict(int), defaultdict(int)
-        for i in range(len(s1)):
-            c1[s1[i]] += 1
-            c2[s2[i]] += 1
         
-        # inital the matched count
-        matched = 0
-        for c in c1: 
-            matched += (1 if c1[c] == c2[c] else 0)
+        countRef, countCur = [0] * 26, [0] * 26
+        for i in range(len(s1)):
+            countRef[ord(s1[i]) - ord('a')] += 1
+            countCur[ord(s2[i]) - ord('a')] += 1
+        
+        matches = 0
+        for i in range(26):
+            matches += (1 if countRef[i] == countCur[i] else 0)
 
-        # start from the next char
         l = 0
         for r in range(len(s1), len(s2)):
-            # exist permutation
-            if matched == len(c1):
+            if matches == 26:
                 return True
-
-            # update the end 
-            char_r = s2[r]
-            c2[char_r] += 1
-            if char_r in c1:
-                if c1[char_r] == c2[char_r]:
-                    matched += 1
-                elif c2[char_r] == c1[char_r] + 1:
-                    matched -= 1
             
-            # update the start
-            char_l = s2[l]
-            c2[char_l] -= 1
+            # right
+            index = ord(s2[r]) - ord('a')
+            countCur[index] += 1
+            if countRef[index] == countCur[index]:
+                matches += 1
+            elif countCur[index] - countRef[index] == 1:
+                matches -= 1
 
-            # only the 
-            if char_l in c1:
-                if c1[char_l] == c2[char_l]:
-                    matched += 1
-                elif c2[char_l] == c1[char_l] - 1:
-                    matched -= 1
+            # left
+            index = ord(s2[l]) - ord('a')
+            countCur[index] -= 1
+            if countRef[index] == countCur[index]:
+                matches += 1
+            elif countRef[index] - countCur[index] == 1:
+                matches -= 1
             l += 1
-
-        return matched == len(c1)
-            
+        return matches == 26
